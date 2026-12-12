@@ -1,0 +1,18 @@
+# [TAG] GitHub Actions (CI): otomatis berjalan tiap push/pull request di GitHub.
+# [FUNGSI] Memeriksa sintaks semua file PHP (php -l) dan JavaScript (node --check). Merah = ada kode yang rusak.
+# [LIHAT HASIL] Repo GitHub -> tab Actions.
+name: PHP Syntax Check
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: find . -name "*.php" -print0 | xargs -0 -n1 php -l
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for f in $(find js -name '*.js'); do node --check --input-type=module < "$f"; done

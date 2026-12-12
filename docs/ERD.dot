@@ -1,0 +1,22 @@
+digraph ERD {
+  rankdir=LR; graph [fontname="Helvetica", bgcolor="white", pad=0.4, nodesep=0.6, ranksep=1.1];
+  node [shape=plain, fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=10, color="#0a7f84", penwidth=1.6];
+  users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#0b2a3d"><font color="white"><b>users</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id BIGINT</td></tr><tr><td align="left">nama VARCHAR(100)</td></tr><tr><td align="left">email VARCHAR(190) UNIQUE</td></tr>
+    <tr><td align="left">password_hash VARCHAR(255)</td></tr><tr><td align="left">role ENUM(admin,petugas,viewer)</td></tr><tr><td align="left">created_at TIMESTAMP</td></tr></table>>];
+  bubu [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#0a7f84"><font color="white"><b>bubu</b> (resource CRUD)</font></td></tr>
+    <tr><td align="left"><b>PK</b> id BIGINT</td></tr><tr><td align="left">kode VARCHAR(10) UNIQUE</td></tr><tr><td align="left">lokasi VARCHAR(100)</td></tr>
+    <tr><td align="left">lintang DECIMAL(7,4) / bujur DECIMAL(8,4)</td></tr><tr><td align="left">baterai TINYINT, aktif TINYINT(1)</td></tr>
+    <tr><td align="left">jadwal_lampu VARCHAR(20), siklus DECIMAL(4,1)</td></tr><tr><td align="left">penanggung_jawab VARCHAR(80)</td></tr>
+    <tr><td align="left">pemeliharaan_berikutnya DATE, catatan VARCHAR(500)</td></tr><tr><td align="left">created_at, updated_at TIMESTAMP</td></tr></table>>];
+  sensor [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#0b2a3d"><font color="white"><b>pembacaan_sensor</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id BIGINT</td></tr><tr><td align="left"><b>FK</b> bubu_id -&gt; bubu.id (CASCADE)</td></tr><tr><td align="left">waktu DATETIME</td></tr>
+    <tr><td align="left">baterai, suhu_air, kedalaman</td></tr><tr><td align="left">tegangan, arus_masuk</td></tr><tr><td align="left">kualitas ENUM(Valid,Perlu Cek)</td></tr></table>>];
+  tangkapan [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#0b2a3d"><font color="white"><b>tangkapan</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id BIGINT</td></tr><tr><td align="left"><b>FK</b> bubu_id -&gt; bubu.id (RESTRICT)</td></tr><tr><td align="left">tanggal DATE</td></tr>
+    <tr><td align="left">nelayan, kapal VARCHAR(80)</td></tr><tr><td align="left">jenis_ikan VARCHAR(60)</td></tr><tr><td align="left">berat_kg DECIMAL(8,1)</td></tr></table>>];
+  stat [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#64748b"><font color="white"><b>statistik_bulanan</b> (agregat)</font></td></tr>
+    <tr><td align="left"><b>PK</b> bulan CHAR(7)</td></tr><tr><td align="left">kepadatan INT</td></tr><tr><td align="left">total_kg INT</td></tr></table>>];
+  bubu -> sensor [label="1 : N", arrowhead=crow]; bubu -> tangkapan [label="1 : N", arrowhead=crow];
+  users -> bubu [style=invis]; stat -> tangkapan [style=dashed, arrowhead=none, label="rekap per bulan (tanpa FK)", color="#64748b"];
+}

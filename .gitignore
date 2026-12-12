@@ -1,0 +1,11 @@
+# [TAG] .gitignore = daftar berkas yang TIDAK ikut di-commit/push ke GitHub.
+# [SECURITY] .env berisi password database -> JANGAN PERNAH masuk GitHub. Yang dibagikan hanya .env.example (tanpa rahasia).
+.env
+# Dependensi hasil instalasi (dibuat ulang lewat composer/npm install)
+/vendor/
+node_modules/
+# Berkas log dan sampah sistem operasi / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

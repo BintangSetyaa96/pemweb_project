@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- ============================================================================ -->
+<!-- [FILE]   laporan.html -->
+<!-- [FUNGSI] Halaman LAPORAN TANGKAPAN: ringkasan periode, 2 grafik SVG, log nelayan, ekspor Excel. Logika: js/pages/laporan.js. -->
+<!-- [MODUL]  Modul 2, 3, 5, 11. -->
+<!-- ============================================================================ -->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Tangkapan - Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- [HEAD] CSS bersama. -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- [SECURITY] Library Excel dari CDN, versi dipin (1.2.0) + integrity (SRI): browser menolak file bila hash tidak cocok. crossorigin diperlukan agar SRI bisa diperiksa. -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" integrity="sha256-HHq/KZP/LNYeUI+SaOms2gCYyXlvOSXSug0leQcmU+I=" crossorigin="anonymous"></script>
+  <!-- [SCRIPT] Skrip halaman. -->
+  <script type="module" src="js/pages/laporan.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Lewati ke konten utama</a>
+<!-- [SEMANTIK] Konten utama; data-title untuk breadcrumb. -->
+<main id="content" data-title="Laporan Tangkapan">
+  <div class="page-head">
+    <div>
+      <small>Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</small>
+      <h1>Laporan Tangkapan</h1>
+      <p class="muted">Baca tren kepadatan ikan dan hasil tangkapan bubu LACUBA nelayan Tarakan.</p>
+    </div>
+    <!-- [UI] Ekspor Excel (.xlsx) log periode yang sedang tampil. -->
+    <button type="button" id="btn-excel" class="btn">Ekspor Excel</button>
+  </div>
+  <!-- [UI] Kotak status memuat/error (live region). -->
+  <div id="state" class="alert" role="status" aria-live="polite" hidden></div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="periode">Periode</label>
+      <!-- [UI] Pilih periode; opsi dibuat JS dari seri bulan di API. -->
+      <select id="periode"></select>
+    </div>
+  </div>
+  <!-- [UI] 3 kartu ringkasan: total tangkapan, kepadatan ikan, jumlah trip/nelayan. -->
+  <section class="stats" aria-label="Ringkasan periode">
+    <article class="card stat">
+      <span class="muted" id="l-total-label">Total tangkapan</span>
+      <b id="l-total">-</b>
+      <small id="l-total-note"></small>
+    </article>
+    <article class="card stat">
+      <span class="muted">Estimasi kepadatan</span>
+      <b id="l-pad">-</b>
+      <small id="l-pad-note"></small>
+    </article>
+    <article class="card stat">
+      <span class="muted">Catatan perjalanan</span>
+      <b id="l-trip">-</b>
+      <small id="l-trip-note"></small>
+    </article>
+  </section>
+  <div class="cols even">
+    <section class="card">
+      <h2>Tren kepadatan ikan</h2>
+      <p class="muted">Rerata estimasi bulanan (ekor/100 m³)</p>
+      <!-- [UI] Wadah grafik garis (diisi chart.js). -->
+      <div id="chart-pad"></div>
+    </section>
+    <section class="card">
+      <h2>Hasil tangkapan bulanan</h2>
+      <p class="muted">Catatan nelayan Tarakan (kg)</p>
+      <!-- [UI] Wadah grafik batang (diisi chart.js). -->
+      <div id="chart-kg"></div>
+    </section>
+  </div>
+  <!-- [UI] Kalimat insight otomatis; tampil bila ada bulan pembanding. -->
+  <p id="insight" class="alert" style="background:var(--brand-soft);color:var(--text)" hidden></p>
+  <section class="card">
+    <h2>Log tangkapan nelayan</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Nelayan / perahu</th>
+            <th>Unit Bubu</th>
+            <th>Jenis ikan</th>
+            <th class="num">Berat (kg)</th>
+          </tr>
+        </thead>
+        <!-- [UI] Isi tabel log tangkapan (diisi JS). -->
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+    <p class="row" style="margin-top:.75rem">
+      <small id="log-count"></small>
+      <b id="log-total"></b>
+    </p>
+  </section>
+  <p class="muted" style="font-size:.85rem">Catatan metode: kepadatan merupakan estimasi ilustratif efektivitas cahaya LED Underwater LACUBA pada bubu. Hasil tangkapan mengikuti log pencatatan nelayan pesisir Tarakan.</p>
+</main>
+</body>
+</html>

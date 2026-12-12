@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- ============================================================================ -->
+<!-- [FILE]   pemantauan.html -->
+<!-- [FUNGSI] Halaman PEMANTAUAN ALAT: telemetri per unit bubu. Diisi js/pages/pemantauan.js dari GET api/sensor.php. -->
+<!-- [MODUL]  Modul 2, 3, 5, 11. -->
+<!-- ============================================================================ -->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemantauan Alat - Pesisir Tarakan Marine Monitor</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- [HEAD] CSS bersama. -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- [SCRIPT] Skrip halaman. -->
+  <script type="module" src="js/pages/pemantauan.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Lewati ke konten utama</a>
+<!-- [SEMANTIK] Konten utama; data-title untuk breadcrumb. -->
+<main id="content" data-title="Pemantauan Alat">
+  <div class="page-head"><div><small>Telemetri bubu</small><h1>Pemantauan Alat</h1><p class="muted">Kondisi perangkat dan sensor pada pembaruan terakhir.</p></div>
+    <button type="button" id="btn-refresh" class="btn">Segarkan data</button></div>
+  <!-- [UI] Kotak status memuat/error (live region). -->
+  <div id="state" class="alert" role="status" aria-live="polite" hidden></div>
+  <!-- [AKSESIBILITAS] role="tablist" = kumpulan tab pemilih unit; tombol tab dibuat JS (role="tab", aria-selected). -->
+  <div class="tabs" id="tabs" role="tablist" aria-label="Pilih bubu"></div>
+  <!-- [UI] Judul unit terpilih + lencana status (diisi JS). -->
+  <div class="row"><h2 id="judul-bubu"></h2><span id="status-bubu"></span></div>
+  <!-- [UI] 4 kartu metrik: baterai, relay 3V, timer RTC, LED (diisi JS). -->
+  <section class="stats" id="metrik" aria-label="Metrik sensor"></section>
+  <div class="cols">
+    <!-- [UI] Kartu posisi + peta (#peta). -->
+    <section class="card"><h2>Posisi GPS terkini</h2><p class="muted" id="gps-teks"></p><div id="peta" style="margin-top:.75rem"></div></section>
+    <div style="display:grid;gap:1.25rem;align-content:start">
+      <!-- [UI] Panel daya baterai (diisi JS). -->
+      <section class="card" id="daya"></section>
+      <!-- [UI] Panel jadwal servis (diisi JS). -->
+      <section class="card" id="servis"></section>
+    </div>
+  </div>
+  <!-- [UI] Tabel riwayat pembacaan sensor; tbody diisi JS. .table-wrap = bisa digulir horizontal di layar kecil. -->
+  <section class="card"><h2>Riwayat pembacaan sensor</h2><p class="muted" id="riwayat-note"></p>
+    <div class="table-wrap"><table><thead><tr><th>Waktu</th><th class="num">Baterai</th><th class="num">Suhu air</th><th class="num">Kedalaman</th><th>Kualitas</th></tr></thead><tbody id="riwayat"></tbody></table></div></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Hasil uji API otomatis (tests/api_test.php)
+# Lingkungan: PHP 8.3.6 + MariaDB 10.11 (sandbox Linux, php -S). Tanggal: 2026-12-11. Tanpa .env, database dibuat otomatis.
+== Autentikasi ==
+PASS  API-01 health tanpa login -> 200 status ok
+PASS  AUTH-01 akses tanpa login -> 401
+PASS  AUTH-02 password salah -> 401 + pesan generik
+PASS  AUTH-03 login format salah -> 422 + field
+PASS  API-02 JSON rusak -> 400
+PASS  AUTH-04 login petugas -> 200 + sesi + token CSRF
+PASS  AUTH-05 login viewer -> 200
+== CRUD bubu (petugas) ==
+PASS  CRUD-R1 Read daftar -> 200, 4 data demo, meta lengkap
+PASS  CRUD-R2 Search q=amal -> hanya TRK-01
+PASS  CRUD-R3 Filter aktif=0 -> hanya nonaktif
+PASS  CRUD-R4 Pagination limit=2&page=2
+PASS  SEC-04 wildcard % dicari sebagai teks (0 hasil)
+PASS  SEC-05 SQL injection pada q tidak berefek (0 hasil, 200)
+PASS  CRUD-R5 id tidak valid -> 400
+PASS  CRUD-R6 id tidak ada -> 404
+PASS  CRUD-C1 Create data valid -> 201 + id baru + tipe data benar
+PASS  CRUD-C2 Create kode duplikat -> 422 field kode
+PASS  CRUD-C3 Create kode "ABC" -> 422 field kode
+PASS  CRUD-C4 Create banyak field salah -> 422 semua field dilaporkan
+PASS  CRUD-C5 Tipe data salah (array/angka) -> 422, bukan 500
+PASS  CRUD-U1 Update sebagian {aktif:false,baterai:55} -> 200
+PASS  CRUD-U2 Update baterai=500 -> 422
+PASS  CRUD-U3 Update id tidak ada -> 404
+PASS  API-03 sensor id=1 -> bubu + 3 pembacaan
+PASS  API-04 laporan 2026-10 -> total 690 kg, 4 trip, 3 nelayan
+PASS  API-05 laporan bulan tidak valid -> 400
+PASS  API-06 laporan bulan tak tersedia -> 404
+PASS  API-07 method tidak didukung -> 405 + header Allow
+== Otorisasi & keamanan ==
+PASS  RBAC-01 viewer boleh GET -> 200
+PASS  RBAC-02 viewer POST (token CSRF valid) -> 403
+PASS  RBAC-03 viewer PATCH -> 403
+PASS  RBAC-04 viewer DELETE -> 403 (dan data tetap ada)
+PASS  CSRF-01 DELETE tanpa token CSRF -> 403 (data tetap ada)
+PASS  CSRF-02 DELETE dengan token palsu -> 403
+PASS  CSRF-03 POST tanpa token CSRF -> 403
+== Delete & integritas data ==
+PASS  CRUD-D1 Delete TRK-01 (punya tangkapan) -> 409
+PASS  CRUD-D2 Delete id tidak ada -> 404
+PASS  CRUD-D3 Delete data uji -> 204
+PASS  CRUD-D4 Setelah delete, GET id -> 404
+== Logout & sesi ==
+PASS  SES-01 GET auth.php (me) -> 200 tanpa password_hash
+PASS  SES-02 Logout POST dengan CSRF -> 204
+PASS  SES-03 Setelah logout, cookie sesi lama ditolak -> 401
+
+Hasil: 42 lulus, 0 gagal

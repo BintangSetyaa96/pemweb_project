@@ -1,0 +1,36 @@
+# Hasil uji UI end-to-end (jsdom menjalankan js/pages/*.js asli -> PHP -> MariaDB)
+# Lingkungan: Node v22.23.5, PHP 8.3.6, MariaDB 10.11. Tanggal: 2026-12-11
+== Login (login.js) ==
+PASS  UI-L1   password salah -> pesan error tampil, tidak pindah halaman
+PASS  UI-L2   login benar -> sesi server terbentuk & navigasi ke dashboard
+== Manajemen Alat: CRUD lewat UI ==
+PASS  UI-R1   Read: tabel memuat 4 unit dari database, info "4 perangkat"
+PASS  UI-R2   Agenda servis terisi dari API (4 item)
+PASS  UI-R3   Sidebar memuat nama user dari sesi server
+PASS  UI-C1   CREATE: TRK-05 muncul di tabel + pesan sukses
+PASS  UI-C2   Form kembali ke mode "Tambah" & total jadi 5
+PASS  UI-C3   Validasi client: error tampil di field + aria-invalid + tidak terkirim
+PASS  UI-C4   Validasi server: kode duplikat -> pesan 422 tampil di field kode
+PASS  UI-C5   CREATE kedua (siklus desimal 10.5) berhasil -> 6 perangkat
+PASS  UI-P1   Pagination: 6 data -> "Halaman 1 dari 2", Prev nonaktif, Next aktif
+PASS  UI-P2   Next -> halaman 2 berisi 1 baris (TRK-06)
+PASS  UI-S1   Search "amal" -> hanya TRK-01
+PASS  UI-S2   Filter Nonaktif -> hanya TRK-04
+PASS  UI-U1   Edit: form terisi data TRK-05 & judul "Edit konfigurasi"
+PASS  UI-U2   UPDATE: lokasi & baterai berubah di tabel (45%)
+PASS  UI-U3   Toggle aktivasi (PATCH aktif:false) -> badge Nonaktif
+PASS  UI-D1   DELETE TRK-05 (setelah confirm) -> hilang dari tabel
+PASS  UI-D2   DELETE TRK-01 (punya tangkapan) -> pesan "masih memiliki data tangkapan", data tetap
+== Halaman lain ==
+PASS  UI-H1   Dashboard: unit aktif "3 / 4", rerata baterai 82%, perhatian 1 alat (TRK-04)
+PASS  UI-H2   Dashboard: daftar armada 4 unit + peringatan baterai tampil
+PASS  UI-H3   Pemantauan: judul "TRK-01 · Bubu Pantai Amal" (tanpa "Bubu Bubu"), 4 tab, 3 riwayat sensor
+PASS  UI-H4   Pemantauan: pindah tab TRK-04 -> status Nonaktif, relay OFF
+PASS  UI-H5   Laporan 2026-10: 690 kg, 4 trip/3 nelayan, 2 grafik SVG, 4 baris log
+PASS  UI-H6   Laporan ganti periode 2026-08 -> 530 kg + keadaan kosong "Belum ada catatan"
+== Hak akses viewer & logout ==
+PASS  UI-V1   Viewer: tabel terbaca, tombol Edit/Hapus tidak ada, form & tombol tambah dinonaktifkan
+PASS  UI-V2   Tombol Keluar -> sesi dihancurkan server (GET auth.php = 401) & kembali ke login
+PASS  UI-V3   Halaman terlindungi tanpa login -> diarahkan ke index.html, data tidak dimuat
+
+Hasil: 28 lulus, 0 gagal

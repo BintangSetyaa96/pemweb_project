@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- ============================================================================ -->
+<!-- [FILE]   index.html -->
+<!-- [FUNGSI] Halaman LOGIN (pintu masuk aplikasi). Logika ada di js/pages/login.js; gaya di css/styles.css (kelas login-*). -->
+<!-- [MODUL]  Modul 2 (HTML semantik, form & label), Modul 3 (CSS), Modul 6 (form), Modul 12 (login). -->
+<!-- [TAG]    html lang="id" = bahasa halaman (dibaca benar oleh screen reader). main = isi utama. section = bagian bertema. form + label for= = form yang aksesibel. -->
+<!-- ============================================================================ -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <!-- [HEAD] viewport = kunci tampilan responsif di HP (lebar layar = lebar perangkat). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistem informasi pemantauan dan manajemen alat pemanggil ikan (bubu LACUBA) di perairan pesisir Tarakan, Kalimantan Utara." />
+  <title>Masuk — Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- [HEAD] Satu file CSS bersama untuk semua halaman. -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<!-- [BODY] class login-page = latar foto pantai + tata letak dua kolom khusus halaman login. -->
+<body class="login-page">
+  <div class="login-overlay"></div>
+
+  <!-- [SEMANTIK] <main> = konten utama halaman (hanya satu per halaman). Berisi dua <section>: hero (kiri) & kartu login (kanan). -->
+  <main class="login-wrapper">
+    <!-- Kolom Kiri: Branding & Info Pesisir -->
+    <section class="login-hero">
+      <!-- [UI] Lencana kecil berdenyut (pulse-dot) sebagai identitas sistem. -->
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>SISTEM PEMANTAUAN BUBU · PESISIR TARAKAN</span>
+      </div>
+
+      <div class="brand-header">
+        <div class="brand-logo"><img src="assets/logo.png" alt="Logo Sistem Pemantauan Alat Pemanggil Ikan" width="48" height="48"></div>
+        <div>
+          <h2 class="brand-name">Sistem Pemantauan Alat Pemanggil Ikan</h2>
+          <p class="brand-sub">PERAIRAN PESISIR TARAKAN · LACUBA</p>
+        </div>
+      </div>
+
+      <!-- [SEMANTIK] <h1> = judul utama halaman. Baris "Nelayan berdaya." diwarnai lewat <span>. -->
+      <h1 class="hero-title">Bubu terpantau.<br /><span>Nelayan berdaya.</span></h1>
+      <p class="hero-desc">
+        Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web untuk memantau unit bubu LACUBA (ESP32, RTC DS3231, Relay 3V, Baterai 18650, dan LED Underwater) serta merekap hasil tangkapan di Perairan Pesisir Tarakan, Kalimantan Utara.
+      </p>
+
+      <!-- [UI] Tiga "pil" fitur unggulan (hiasan, bukan tombol). -->
+      <div class="hero-pills">
+        <span class="pill">📍 Titik Koordinat Bubu</span>
+        <span class="pill">⏱️ Timer RTC 18:00–06:00</span>
+        <span class="pill">🐟 Rekap Hasil Tangkapan</span>
+      </div>
+
+      <footer class="hero-footer">
+        © 2026 Sistem Pemantauan Alat Pemanggil Ikan · Operator: <strong>Muhammad Bintang Prasetya</strong>
+      </footer>
+    </section>
+
+    <!-- Kolom Kanan: Form Login Glassmorphism -->
+    <section class="login-card">
+      <div class="card-top-tag">Tarakan, Kalimantan Utara</div>
+      <h2>Selamat datang kembali</h2>
+      <p class="card-subtitle">Masuk untuk memantau dan mengelola unit bubu LACUBA di Perairan Pesisir Tarakan.</p>
+
+      <!-- [FORM] novalidate = validasi bawaan browser dimatikan karena validasi dilakukan js/pages/login.js (pesan lebih konsisten). -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <!-- [AKSESIBILITAS] label for="email" dihubungkan ke input id="email": klik label = fokus ke kolom; screen reader membacakan labelnya. -->
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            value="operator@pesisirtarakan.id"
+            placeholder="operator@pesisirtarakan.id"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <!-- [UI] Kolom password + tombol Tampilkan/Sembunyikan (aria-controls menunjuk kolom yang dikendalikan). -->
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              value="operator123"
+              placeholder="Masukkan password"
+              required
+            />
+            <button type="button" id="togglePassword" class="btn-toggle-pass" aria-controls="password">Tampilkan</button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Ingat saya</span>
+          </label>
+          <a href="#" class="link-accent" onclick="alert('Gunakan akun demo: operator@pesisirtarakan.id / operator123'); return false;">Lupa password?</a>
+        </div>
+
+        <!-- [FORM] Tombol kirim form. Saat diklik: event submit ditangani login.js. -->
+        <button type="submit" class="btn-primary-login" id="btnLogin">
+          Log-In ke Pusat Kendali →
+        </button>
+
+        <!-- [AKSESIBILITAS] role="alert" = pesan error langsung dibacakan screen reader. class "hidden" = tersembunyi sampai ada error. -->
+        <div id="loginAlert" class="alert-box hidden" role="alert"></div>
+      </form>
+
+      <!-- [INFO] Kotak akun demo untuk penguji. Hapus/ganti di production. -->
+      <div class="demo-info-box">
+        <strong>Mode Demo Aktif:</strong> Semua unit bubu LACUBA, telemetri ESP32, dan data tangkapan nelayan dapat dijalankan langsung.<br />
+        <span>Akun: <code>operator@pesisirtarakan.id</code> · Sandi: <code>operator123</code>
+      </div>
+    </section>
+  </main>
+
+  <!-- [SCRIPT] type="module" = JavaScript ES Modules (boleh import/export), otomatis defer (jalan setelah HTML selesai dimuat). -->
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

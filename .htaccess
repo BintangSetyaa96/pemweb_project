@@ -1,0 +1,16 @@
+# Hardening Apache (Laragon / InfinityFree). Modul 13: A02 Security Misconfiguration
+# [TAG] Options -Indexes = daftar isi folder tidak boleh dilihat lewat browser.
+Options -Indexes
+
+# Berkas rahasia/dev tidak boleh diunduh lewat web: .env, .git, .gitignore, *.sql, *.md, composer.*
+# [SECURITY] FilesMatch + Require all denied = blokir akses langsung ke .env, .git, *.sql, *.md, composer.json (Apache 2.4).
+<FilesMatch "^(\.env.*|\.git.*|.*\.(sql|md|log|lock)|composer\.json)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/?(.*/)?\.git
+# Skrip database/ dan folder tests/ hanya untuk CLI
+# [SECURITY] RewriteRule [F] = Forbidden (403) untuk folder database/, tests/, docs/ bila diakses lewat web.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(database|tests|docs)/ - [F,L]
+</IfModule>

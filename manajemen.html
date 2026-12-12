@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- ============================================================================ -->
+<!-- [FILE]   manajemen.html -->
+<!-- [FUNGSI] Halaman MANAJEMEN ALAT = CRUD bubu. Tabel (Read), form Tambah/Edit (Create/Update), tombol Hapus (Delete). Logika: js/pages/manajemen.js. -->
+<!-- [FORM]   Setiap kolom: <label for> + <input id name> + <small class="error" id="error-NAMA"> (pesan error milik kolom itu). -->
+<!-- [MODUL]  Modul 2 (form), 6 (validasi), 11 (CRUD). -->
+<!-- ============================================================================ -->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manajemen Alat - Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- [HEAD] CSS bersama. -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- [SCRIPT] Skrip halaman. -->
+  <script type="module" src="js/pages/manajemen.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Lewati ke konten utama</a>
+<!-- [SEMANTIK] Konten utama; data-title untuk breadcrumb. -->
+<main id="content" data-title="Manajemen Alat">
+  <div class="page-head">
+    <div>
+      <small>Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</small>
+      <h1>Manajemen Alat LACUBA</h1>
+      <p class="muted">Atur jadwal timer RTC DS3231, aktivasi Relay 3V, dan konfigurasi setiap unit bubu.</p>
+    </div>
+    <!-- [UI] Tombol "Tambah unit bubu": mengosongkan form ke mode Tambah dan menggulir ke form. -->
+    <button type="button" id="btn-tambah" class="btn primary">Tambah unit bubu</button>
+  </div>
+  <!-- [UI] Kotak status/error (live region) — mis. pesan "Bubu masih memiliki data tangkapan". -->
+  <div id="state" class="alert" role="status" aria-live="polite" hidden></div>
+  <div class="cols">
+    <!-- [UI] KARTU DAFTAR (READ): pencarian, filter, tabel, pagination. -->
+    <section class="card" aria-labelledby="h-daftar">
+      <div class="row">
+        <h2 id="h-daftar">Daftar unit bubu & aktivasi</h2>
+        <small id="total-info"></small>
+      </div>
+      <!-- [UI] Toolbar: kolom cari (q), filter status, tombol reset. Aksinya ditangani JS (debounce). -->
+      <div class="toolbar" style="margin:.75rem 0">
+        <div class="field" style="flex:1 1 12rem">
+          <label for="search">Cari (q)</label>
+          <input type="search" id="search" placeholder="Kode atau lokasi bubu">
+        </div>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">Semua</option>
+            <option value="1">Aktif</option>
+            <option value="0">Nonaktif</option>
+          </select>
+        </div>
+        <button type="button" id="btn-reset" class="btn">Reset filter</button>
+      </div>
+      <div class="table-wrap">
+        <!-- [SEMANTIK] Tabel data: thead (judul kolom) + tbody#tabel yang diisi JS. -->
+        <table>
+          <thead>
+            <tr>
+              <th>Unit Bubu</th>
+              <th>Lokasi</th>
+              <th class="num">Baterai 18650</th>
+              <th>Aktivasi</th>
+              <th>Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="tabel"></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <span id="page-info" style="font-weight:600"></span>
+        <div>
+          <!-- [UI] Pagination: Prev/Next (JS menonaktifkan di batas halaman). -->
+          <button type="button" id="btn-prev" class="btn small">« Prev</button>
+          <button type="button" id="btn-next" class="btn small">Next »</button>
+        </div>
+      </div>
+    </section>
+    <div style="display:grid;gap:1.25rem;align-content:start">
+      <!-- [UI] KARTU FORM (CREATE/UPDATE): judul berubah "Tambah"/"Edit" sesuai mode. -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Tambah unit bubu</h2>
+        <!-- [FORM] novalidate = validasi dilakukan validators.js. class form-grid = tata letak grid dua kolom. -->
+        <form id="form-bubu" novalidate class="form-grid" style="margin-top:.75rem">
+          <!-- [FORM] id tersembunyi: kosong = mode Tambah (POST), terisi = mode Edit (PATCH). -->
+          <input type="hidden" id="bubu-id" name="id">
+          <div class="field">
+            <!-- [FORM] ID unit: format TRK-01. Pola yang sama dicek di JS dan PHP. -->
+            <label for="kode">ID unit bubu *</label>
+            <input id="kode" name="kode" required placeholder="TRK-05" aria-describedby="error-kode">
+            <small class="error" id="error-kode"></small>
+          </div>
+          <div class="field">
+            <label for="lokasi">Nama lokasi bubu *</label>
+            <input id="lokasi" name="lokasi" required placeholder="Bubu Pantai Amal" aria-describedby="error-lokasi">
+            <small class="error" id="error-lokasi"></small>
+          </div>
+          <div class="field">
+            <label for="lintang">Lintang (° LU) *</label>
+            <input id="lintang" name="lintang" type="number" step="0.0001" required aria-describedby="error-lintang">
+            <small class="error" id="error-lintang"></small>
+          </div>
+          <div class="field">
+            <label for="bujur">Bujur (° BT) *</label>
+            <input id="bujur" name="bujur" type="number" step="0.0001" required aria-describedby="error-bujur">
+            <small class="error" id="error-bujur"></small>
+          </div>
+          <div class="field">
+            <!-- [FORM] Jadwal timer RTC DS3231 (HH:MM–HH:MM). -->
+            <label for="jadwal_lampu">Jadwal Timer RTC DS3231</label>
+            <input id="jadwal_lampu" name="jadwal_lampu" type="text" value="18:00–06:00" aria-describedby="error-jadwal_lampu">
+            <small class="error" id="error-jadwal_lampu"></small>
+          </div>
+          <div class="field">
+            <!-- [FORM] Durasi nyala LED dalam jam (boleh desimal, langkah 0,5). -->
+            <label for="siklus">Durasi Nyala LED (jam)</label>
+            <input id="siklus" name="siklus" type="number" step="0.5" value="11" aria-describedby="error-siklus">
+            <small class="error" id="error-siklus"></small>
+          </div>
+          <div class="field">
+            <label for="baterai">Baterai 18650 (%)</label>
+            <input id="baterai" name="baterai" type="number" value="100" aria-describedby="error-baterai">
+            <small class="error" id="error-baterai"></small>
+          </div>
+          <div class="field">
+            <label for="penanggung_jawab">Penanggung jawab</label>
+            <!-- [FORM] Dropdown diisi JS dari daftar PJ (validators.js). -->
+            <select id="penanggung_jawab" name="penanggung_jawab" aria-describedby="error-penanggung_jawab"></select>
+            <small class="error" id="error-penanggung_jawab"></small>
+          </div>
+          <div class="field wide">
+            <label for="pemeliharaan_berikutnya">Pemeliharaan berikutnya</label>
+            <input id="pemeliharaan_berikutnya" name="pemeliharaan_berikutnya" type="date" aria-describedby="error-pemeliharaan_berikutnya">
+            <small class="error" id="error-pemeliharaan_berikutnya"></small>
+          </div>
+          <div class="field wide">
+            <label for="catatan">Catatan komponen & pemeliharaan</label>
+            <textarea id="catatan" name="catatan" rows="3" placeholder="Cek ESP32, RTC DS3231, Relay 3V, Baterai 18650 (4 slot), PCB, kabel jumper, dan LED Underwater." aria-describedby="error-catatan"></textarea>
+            <small class="error" id="error-catatan"></small>
+          </div>
+          <!-- [FORM] Saklar status aktif (checkbox) -> dikirim sebagai boolean. -->
+          <label class="wide">
+            <input type="checkbox" id="aktif" name="aktif" checked> Aktivasi Switch & Relay 3V LACUBA
+          </label>
+          <div class="wide row" style="justify-content:flex-start">
+            <!-- [FORM] Tombol simpan; teks berubah "Simpan alat baru"/"Simpan perubahan". -->
+            <button type="submit" id="btn-simpan" class="btn primary">Simpan unit bubu</button>
+            <button type="button" id="btn-batal" class="btn" hidden>Batal edit</button>
+          </div>
+          <p id="form-status" class="status-msg wide" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <!-- [UI] Agenda servis terdekat (daftar #agenda diisi JS dari data bubu). -->
+      <section class="card">
+        <h2>Agenda servis terdekat</h2>
+        <ul class="list" id="agenda"></ul>
+      </section>
+    </div>
+  </div>
+  <p class="alert" style="background:var(--brand-soft);color:var(--text)">
+    Matikan <b>Switch On/Off</b> alat sebelum melakukan servis. Aktifkan kembali setelah <b>Baterai 18650 (4 slot), RTC DS3231, ESP32, Relay 3V, PCB, kabel jumper, LED Underwater</b>, dan tambatan <b>bubu</b> dinyatakan kedap air dan aman oleh tim lapangan.
+  </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- ============================================================================ -->
+<!-- [FILE]   dashboard.html -->
+<!-- [FUNGSI] Halaman RINGKASAN. Kerangka (sidebar/topbar) dibuat layout.js; isi diisi js/pages/dashboard.js dari API. -->
+<!-- [POLA]   HTML hanya berisi wadah kosong ber-id (mis. #stat-aktif); JavaScript mengisinya setelah data dari server tiba. -->
+<!-- [MODUL]  Modul 2, 3, 5, 11. -->
+<!-- ============================================================================ -->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringkasan - Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- [HEAD] CSS bersama. -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- [SCRIPT] Skrip halaman (modul ES). Ditaruh di head karena type="module" otomatis defer. -->
+  <script type="module" src="js/pages/dashboard.js"></script>
+</head>
+<!-- [BODY] Isi dibungkus <main id="content">; layout.js memindahkannya ke dalam shell (sidebar + topbar + footer). -->
+<body>
+<a class="skip" href="#content">Lewati ke konten utama</a>
+<!-- [SEMANTIK] data-title = judul untuk breadcrumb di topbar. -->
+<main id="content" data-title="Ringkasan">
+  <div class="page-head">
+    <div>
+      <small>Sistem Informasi Pemantauan dan Manajemen Alat Pemanggil Ikan Berbasis Web di Perairan Pesisir Tarakan</small>
+      <h1>Ringkasan Perairan Tarakan</h1>
+      <p class="muted">Pantau unit bubu LACUBA (Lampu Celup Bawah Air) dan kondisi pesisir hari ini.</p>
+    </div>
+  </div>
+  <!-- [UI] Kotak status memuat/error. role="status" + aria-live="polite" = perubahan isi diumumkan ke screen reader tanpa mengganggu. -->
+  <div id="state" class="alert" role="status" aria-live="polite" hidden></div>
+  <!-- [UI] Baris 4 kartu statistik (unit aktif, rata baterai, timer LED, perhatian). Angkanya diisi dashboard.js. -->
+  <section class="stats" aria-label="Ringkasan angka">
+    <article class="card stat">
+      <span class="muted">Unit bubu aktif</span>
+      <b id="stat-aktif">-</b>
+      <small id="stat-aktif-note"></small>
+    </article>
+    <article class="card stat">
+      <span class="muted">Rerata baterai aktif</span>
+      <b id="stat-baterai">-</b>
+      <small>Baterai 18650 (4 slot)</small>
+    </article>
+    <article class="card stat">
+      <span class="muted">Timer LED LACUBA</span>
+      <b id="stat-frek">-</b>
+      <small id="stat-frek-note"></small>
+    </article>
+    <article class="card stat">
+      <span class="muted">Perlu perhatian</span>
+      <b id="stat-warn">-</b>
+      <small id="stat-warn-note"></small>
+    </article>
+  </section>
+  <div class="cols">
+    <!-- [UI] Kartu peta: #peta akan diganti peta Leaflet oleh peta.js. -->
+    <section class="card">
+      <h2>Sebaran titik bubu</h2>
+      <p class="muted" id="peta-note"></p>
+      <div id="peta" style="margin-top:.75rem"></div>
+    </section>
+    <!-- [UI] Kartu daftar unit bubu (#armada diisi JS). -->
+    <section class="card">
+      <div class="row">
+        <h2>Unit bubu LACUBA</h2>
+        <small id="armada-count"></small>
+      </div>
+      <ul class="list" id="armada"></ul>
+      <a href="pemantauan.html">Lihat Pemantauan Alat</a>
+    </section>
+  </div>
+  <!-- [UI] Banner peringatan baterai rendah; tampil hanya bila perlu (atribut hidden). -->
+  <div id="peringatan" class="alert" hidden></div>
+  <!-- [AKSESIBILITAS] aria-labelledby = bagian ini diberi nama oleh judul h2#h-kelola. -->
+  <section aria-labelledby="h-kelola">
+    <h2 id="h-kelola" style="margin-bottom:.75rem">Kelola operasi Anda</h2>
+    <div class="tiles">
+      <a class="card" href="pemantauan.html"><b>Pemantauan Alat</b><br><small>Lokasi koordinat, Baterai 18650, dan status LED Underwater.</small></a>
+      <a class="card" href="manajemen.html"><b>Manajemen Alat</b><br><small>Jadwal timer RTC DS3231, servis, dan konfigurasi bubu.</small></a>
+      <a class="card" href="laporan.html"><b>Laporan Tangkapan</b><br><small>Hasil tangkapan bubu dan rekap nelayan pesisir.</small></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
