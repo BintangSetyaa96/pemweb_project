@@ -72,6 +72,15 @@ export const api = {
   // [API] CRUD resource bubu: list (Read), create (Create), update (Update, PATCH), remove (Delete).
   bubu: {
     list: params => request('bubu.php', { params }),
+    listAll: async (params = {}) => {
+      const first = await request('bubu.php', { params: { ...params, page: 1, limit: 50 } });
+      const rows = [...first.data];
+      for (let page = 2; page <= first.meta.pages; page++) {
+        const { data } = await request('bubu.php', { params: { ...params, page, limit: 50 } });
+        rows.push(...data);
+      }
+      return rows;
+    },
     create: body => request('bubu.php', { method: 'POST', body }),
     update: (id, body) => request('bubu.php', { method: 'PATCH', params: { id }, body }),
     remove: id => request('bubu.php', { method: 'DELETE', params: { id } }),

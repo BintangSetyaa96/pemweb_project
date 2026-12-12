@@ -36,8 +36,8 @@ async function load() {
     setState(''); state.pages = meta.pages;
     if (state.page > meta.pages) { state.page = meta.pages; return load(); }
     renderTable(data, meta);
-    const all = await api.bubu.list({ limit: 50 });                       // agenda dari seluruh data
-    renderAgenda(all.data);
+    const all = await api.bubu.listAll();                                 // agenda dari seluruh data
+    renderAgenda(all);
   } catch (e) { setState(e.message, load); }
 }
 // [UI] Gambar tabel: kode, lokasi, baterai, saklar aktivasi, tombol Edit/Hapus. Info total & nomor halaman + status tombol Prev/Next.
@@ -76,6 +76,7 @@ function resetForm() {
 }
 // [FUNGSI] [UPDATE] Isi form dengan data baris terpilih dan ubah ke mode "Edit" (id tersimpan di input tersembunyi #bubu-id).
 function edit(r) {
+  status.textContent = '';
   for (const k of ['kode', 'lokasi', 'lintang', 'bujur', 'jadwal_lampu', 'siklus', 'baterai', 'penanggung_jawab', 'pemeliharaan_berikutnya', 'catatan']) form.elements[k].value = r[k] ?? '';
   form.elements.aktif.checked = r.aktif; $('#bubu-id').value = r.id; showErrors(form, {});
   $('#form-title').textContent = `Edit konfigurasi ${r.kode} · ${r.lokasi}`; $('#btn-simpan').textContent = 'Simpan perubahan'; $('#btn-batal').hidden = false;
@@ -90,6 +91,8 @@ async function hapus(r) {
 // [EVENT] [CREATE/UPDATE] Submit form: validasi client -> kirim POST (id kosong) atau PATCH (id terisi).
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
+  const btn = $('#btn-simpan');
+  if (btn.disabled) return;
   // [VALIDASI] Validasi di browser dulu; bila ada error, tampilkan di kolom dan batalkan pengiriman.
   const d = new FormData(form), errors = validateBubu(d);
   showErrors(form, errors);
@@ -101,11 +104,13 @@ form.addEventListener('submit', async ev => {
     pemeliharaan_berikutnya: d.get('pemeliharaan_berikutnya') || null, catatan: d.get('catatan').trim() || null, aktif: form.elements.aktif.checked,
   };
   // [ALUR] Ada id = Update (PATCH); tidak ada = Create (POST). Tombol dikunci selama request.
-  const id = $('#bubu-id').value, btn = $('#btn-simpan'); btn.disabled = true;
+  const id = $('#bubu-id').value; btn.disabled = true;
   try {
     await (id ? api.bubu.update(id, body) : api.bubu.create(body));
+    resetForm();
+    if (!id) state.page = 1;
     status.textContent = id ? 'Perubahan berhasil disimpan.' : 'Alat baru berhasil disimpan.';
-    resetForm(); status.textContent = 'Data berhasil disimpan.'; load();
+    load();
   } catch (e) {
     // [ERROR] 422 = validasi server gagal: tampilkan pesan per kolom dari server (mis. "Kode sudah digunakan").
     if (e.status === 422) { showErrors(form, e.fields); status.textContent = 'Server menolak data. Periksa kolom yang ditandai.'; }

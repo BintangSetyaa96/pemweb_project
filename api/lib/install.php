@@ -32,18 +32,25 @@ function importSchema(PDO $pdo): void {
     }
 }
 /** Pastikan database + tabel + akun demo ada. Tidak menyentuh data bila semua sudah lengkap. */
-// [FUNGSI] Bila ada tabel yang hilang -> impor skema; bila tabel users kosong -> isi akun demo. Data lengkap tidak disentuh.
+// [FUNGSI] Impor skema hanya pada database kosong; skema parsial ditolak agar data yang ada tidak terhapus.
+// Bila tabel users kosong setelah skema lengkap, isi akun demo.
 function ensureInstalled(PDO $pdo): void {
     $need = ['users', 'bubu', 'pembacaan_sensor', 'tangkapan', 'statistik_bulanan'];
     $have = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
-    if (array_diff($need, $have)) importSchema($pdo);
+    $missing = array_diff($need, $have);
+    if ($missing) {
+        if ($have) {
+            throw new RuntimeException('Skema database tidak lengkap; tabel yang hilang: ' . implode(', ', $missing) . '. Perbaiki skema tanpa mengimpor ulang database.');
+        }
+        importSchema($pdo);
+    }
     if ((int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) seedDemoUsers($pdo);
 }
 // [SQL] CREATE DATABASE IF NOT EXISTS. Nama database divalidasi huruf/angka/underscore (anti injeksi).
 function createDatabaseIfMissing(array $cfg): void {
     $name = $cfg['name'];
     if (!preg_match('/^[A-Za-z0-9_]+$/', $name)) throw new RuntimeException('DB_NAME hanya boleh huruf/angka/underscore');
-    $pdo = new PDO(sprintf('mysql:host=%s;charset=utf8mb4', $cfg['host']), $cfg['user'], $cfg['pass'],
+    $pdo = new PDO(sprintf('mysql:host=%s;port=%d;charset=utf8mb4', $cfg['host'], $cfg['port']), $cfg['user'], $cfg['pass'],
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]);
     $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 }

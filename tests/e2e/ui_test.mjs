@@ -1,6 +1,6 @@
 // ============================================================================
 // [FILE]   tests/e2e/ui_test.mjs
-// [FUNGSI] 28 uji UI end-to-end: login -> CRUD lewat form (tambah/validasi/edit/toggle/hapus) -> search/filter/pagination -> halaman lain -> viewer -> logout.
+// [FUNGSI] 29 uji UI end-to-end: login -> CRUD lewat form (tambah/validasi/edit/toggle/hapus) -> search/filter/pagination -> halaman lain -> viewer -> logout.
 // [CARA]   cd tests/e2e && npm install && BASE=http://localhost/pemweb_project node ui_test.mjs
 // [CATATAN] Menambah lalu menghapus TRK-05/TRK-06; jalankan di database development.
 // [MODUL]  Modul 14.
@@ -75,10 +75,15 @@ check('UI-U1', 'Edit: form terisi data TRK-05 & judul "Edit konfigurasi"', /Edit
 setVal(p.$('#lokasi'), 'Bubu Uji Tanjung Pasir (diubah)'); setVal(p.$('#baterai'), '45'); submit(p.$('#form-bubu'));
 await until(() => rowsOf(p).some(r => r.includes('(diubah)')), 'hasil edit');
 check('UI-U2', 'UPDATE: lokasi & baterai berubah di tabel (45%)', rowsOf(p).some(r => r.includes('TRK-05') && r.includes('(diubah)') && r.includes('45%')));
+click(p.$$('#tabel tr').find(tr => tr.textContent.includes('TRK-05')).querySelector('button'));
+setVal(p.$('#catatan'), 'Diedit untuk kedua kalinya.');
+setVal(p.$('#baterai'), '44'); submit(p.$('#form-bubu'));
+await until(() => rowsOf(p).some(r => r.includes('TRK-05') && r.includes('44%')), 'edit kedua');
+check('UI-U3', 'UPDATE kedua pada unit yang sama berhasil', rowsOf(p).some(r => r.includes('TRK-05') && r.includes('44%')));
 const sw = p.$$('#tabel tr').find(tr => tr.textContent.includes('TRK-05')).querySelector('input[type=checkbox]');
 sw.checked = false; sw.dispatchEvent(new p.w.Event('change', { bubbles: true }));
 await until(() => rowsOf(p).some(r => r.includes('TRK-05') && r.includes('Nonaktif')), 'toggle');
-check('UI-U3', 'Toggle aktivasi (PATCH aktif:false) -> badge Nonaktif', true);
+check('UI-U4', 'Toggle aktivasi (PATCH aktif:false) -> badge Nonaktif', true);
 
 // --- Delete
 click(p.$$('#tabel tr').find(tr => tr.textContent.includes('TRK-05')).querySelector('.danger'));

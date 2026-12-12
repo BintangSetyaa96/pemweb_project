@@ -18,7 +18,7 @@ let list = [], selected = null;
 async function init() {
   setState('Memuat daftar unit bubu LACUBA...');
   try {
-    ({ data: list } = await api.bubu.list({ limit: 50 }));
+    list = await api.bubu.listAll();
     selected = list.find(r => '#' + r.kode === location.hash)?.id ?? list[0]?.id;
     if (selected) await show(selected);
     else setState('Belum ada unit bubu terdaftar. Tambahkan lewat Manajemen Alat.');

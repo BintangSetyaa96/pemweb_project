@@ -13,12 +13,12 @@ import { $, h, setState, badge, bar } from '../modules/utils.js';
 // [SECURITY] Top-level await: halaman berhenti di sini dan pindah ke login bila belum login.
 await mountShell();
 
-// [FUNGSI] load(): ambil seluruh unit bubu (maks 50) dari GET api/bubu.php, tampilkan status memuat/error.
+// [FUNGSI] load(): ambil seluruh unit bubu dari GET api/bubu.php, tampilkan status memuat/error.
 async function load() {
   // [UI] Pesan "memuat" selama menunggu server.
   setState('Memuat data unit bubu LACUBA dari REST API...');
   try {
-    const { data } = await api.bubu.list({ limit: 50 });
+    const data = await api.bubu.listAll();
     setState('');
     render(data);
   // [ERROR] Gagal? tampilkan pesan + tombol "Coba lagi" (memanggil load lagi).

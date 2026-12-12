@@ -38,11 +38,11 @@ Alur request: browser → `js/modules/api.js` (fetch + `X-CSRF-Token`) → `api/
 2. Salin proyek ke `C:\laragon\www\pemweb_project`.
 3. Buka **http://localhost/pemweb_project/** (wajib lewat `http://`, bukan `file://`) lalu login. **Tidak ada langkah database manual**:
    saat dibuka dari komputer lokal, aplikasi otomatis membuat database `pemweb_obe`, mengimpor `database/schema.sql`, dan mengisi akun demo.
-   Tanpa `.env`, dipakai pengaturan standar Laragon (`root`, tanpa password). Bila `.env` yang ada tidak cocok (mis. `.env` bawaan hosting), aplikasi mencoba pengaturan Laragon tersebut.
+   Tanpa `.env`, dipakai pengaturan standar Laragon (`root`, tanpa password). Jika memakai `.env` hosting secara lokal, ubah `APP_ENV=local` agar fallback/setup Laragon dapat berjalan.
 
 ## 6. Konfigurasi environment
 `.env` bersifat opsional di Laragon (default dipakai bila tidak ada) dan **wajib di hosting**. Jangan di-commit (sudah di `.gitignore`); contoh di `.env.example`:
-`APP_ENV`, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`. Di production isi sesuai hosting dan gunakan HTTPS (cookie sesi otomatis `Secure`). Error PHP tidak pernah ditampilkan ke client; lihat log server.
+`APP_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`. Di production isi sesuai hosting, pastikan tabel dan akun pengguna sudah dibuat, aktifkan ekstensi PHP `pdo_mysql` serta `mbstring`, dan gunakan HTTPS (cookie sesi otomatis `Secure`). Error PHP tidak pernah ditampilkan ke client; lihat log server.
 
 ## 7. Skema database
 5 tabel: `users`, `bubu`, `pembacaan_sensor`, `tangkapan`, `statistik_bulanan` — lihat **[docs/ERD.md](docs/ERD.md)** (`docs/ERD.png`) dan `database/schema.sql`.
@@ -60,7 +60,7 @@ Lengkap di **[docs/api.md](docs/api.md)** (method, endpoint, role, request, resp
 Akun hanya untuk demo; ganti/hapus di production.
 
 ## 10. Testing, keamanan, deployment
-- **Testing:** `php tests/api_test.php http://localhost/pemweb_project` (42 uji API) dan `tests/e2e` (28 uji UI) — hasil di `docs/evidence/`, rencana di [docs/TEST_PLAN.md](docs/TEST_PLAN.md). Uji browser manual (responsif, Lighthouse) masih berstatus *belum diuji* di dokumen tersebut.
+- **Testing:** `php tests/api_test.php http://localhost/pemweb_project` (42 uji API) dan `tests/e2e` (29 uji UI) — hasil lama ada di `docs/evidence/`, rencana di [docs/TEST_PLAN.md](docs/TEST_PLAN.md). Uji browser manual (responsif, Lighthouse) masih berstatus *belum diuji* di dokumen tersebut.
 - **Keamanan:** 8 temuan dengan bukti sebelum–sesudah, checklist OWASP, dan risiko residual di [docs/SECURITY.md](docs/SECURITY.md).
 - **Deployment:** URL staging/production: `https://lacuba-trk.site.je/`
 - **GitHub:** langkah menghubungkan proyek ke GitHub (push pertama, commit, branch, tag, CI) di [docs/GITHUB.md](docs/GITHUB.md). **Legenda tag komentar di kode:** [docs/KODE_TAG.md](docs/KODE_TAG.md).

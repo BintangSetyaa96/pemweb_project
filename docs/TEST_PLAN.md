@@ -2,7 +2,7 @@
 
 **Lingkungan uji yang sudah dijalankan:** PHP 8.3 (`php -S`) + MariaDB 10.11 pada Linux, data = `database/schema.sql` + `seed_user.php`.
 Aplikasi ditargetkan PHP 8.4/Laragon 5; **ulangi uji ini di Laragon Anda** (perintah di bagian bawah) sebelum menandai LULUS di laporan resmi.
-Bukti mentah: `docs/evidence/api_test_result.txt` (42 uji) dan `docs/evidence/ui_test_result.txt` (28 uji).
+Bukti mentah sebelumnya: `docs/evidence/api_test_result.txt` (42 uji) dan `docs/evidence/ui_test_result.txt` (28 uji). Suite UI kini memiliki 29 skenario.
 
 ## A. Test case utama (ringkas, minimal 12)
 | ID | Skenario | Expected | Actual | Status |
@@ -53,6 +53,6 @@ Bukti mentah: `docs/evidence/api_test_result.txt` (42 uji) dan `docs/evidence/ui
 ## C. Cara mengulang di Laragon 5
 ```
 php tests/api_test.php http://localhost/pemweb_project                         # 42 uji API
-cd tests/e2e && npm install && set BASE=http://localhost/pemweb_project && node ui_test.mjs   # 28 uji UI (butuh Node.js)
+cd tests/e2e && npm install && set BASE=http://localhost/pemweb_project && node ui_test.mjs   # 29 uji UI (butuh Node.js)
 ```
 > Uji UI menambah lalu menghapus data uji TRK-05/TRK-06; jalankan pada database development, bukan production.

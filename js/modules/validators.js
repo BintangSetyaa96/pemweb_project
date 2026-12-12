@@ -17,9 +17,12 @@ export function validateBubu(d) {
   const num = k => (String(d.get(k) ?? '').trim() === '' ? NaN : Number(d.get(k)));
   // [VALIDASI] Kode: format TRK- diikuti 2-3 digit (contoh TRK-05).
   if (!/^TRK-\d{2,3}$/.test(String(d.get('kode') ?? '').trim())) e.kode = 'Kode wajib berformat TRK-01.';
-  // [VALIDASI] Lokasi: wajib, minimal 3 karakter.
+  // [VALIDASI] Lokasi: wajib, 3-100 karakter (sama dengan validasi server).
   const lokasi = String(d.get('lokasi') ?? '').trim();
-  if (!lokasi) e.lokasi = 'Nama lokasi wajib diisi.'; else if (lokasi.length < 3) e.lokasi = 'Nama lokasi minimal 3 karakter.';
+  const panjangLokasi = Array.from(lokasi).length;
+  if (!lokasi) e.lokasi = 'Nama lokasi wajib diisi.';
+  else if (panjangLokasi < 3) e.lokasi = 'Nama lokasi minimal 3 karakter.';
+  else if (panjangLokasi > 100) e.lokasi = 'Nama lokasi maksimal 100 karakter.';
   // [VALIDASI] Koordinat: lintang -90..90, bujur -180..180.
   const lat = num('lintang'), lng = num('bujur');
   if (Number.isNaN(lat)) e.lintang = 'Lintang wajib diisi.'; else if (lat < -90 || lat > 90) e.lintang = 'Lintang harus -90 sampai 90.';
@@ -36,7 +39,7 @@ export function validateBubu(d) {
   // [VALIDASI] Penanggung jawab harus salah satu dari daftar PJ.
   if (!PJ.includes(d.get('penanggung_jawab'))) e.penanggung_jawab = 'Pilih penanggung jawab dari daftar.';
   // [VALIDASI] Catatan maksimal 500 karakter.
-  if (String(d.get('catatan') ?? '').length > 500) e.catatan = 'Catatan maksimal 500 karakter.';
+  if (Array.from(String(d.get('catatan') ?? '')).length > 500) e.catatan = 'Catatan maksimal 500 karakter.';
   // [ALUR] Dikembalikan ke manajemen.js; bila ada isi, form tidak dikirim.
   return e;
 }
