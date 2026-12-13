@@ -12,6 +12,6 @@ if (PHP_SAPI !== 'cli') { http_response_code(403); exit('Skrip ini hanya boleh d
 require dirname(__DIR__) . '/api/lib/env.php';
 require dirname(__DIR__) . '/api/lib/db.php';
 loadEnvOrLocalDefaults(dirname(__DIR__) . '/.env');
-// [SQL] Simpan akun demo (password di-hash).
+// [SQL] Simpan akun demo (password dihash).
 seedDemoUsers(db());
 foreach (demoAccounts() as [, $email, $pass, $role]) echo "Akun demo siap: {$email} / {$pass} ({$role})\n";
