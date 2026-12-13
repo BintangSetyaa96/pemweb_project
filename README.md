@@ -77,6 +77,6 @@ Dalam pengerjaan proyek ini saya memakai Claude (Anthropic) sebagai alat bantu u
 Kode proyek: hak cipta pengembang untuk keperluan akademik. Pihak ketiga: [Leaflet](https://leafletjs.com) (BSD-2), [xlsx-js-style](https://www.npmjs.com/package/xlsx-js-style) (Apache-2.0), citra satelit © Esri, peta © OpenStreetMap contributors, foto latar login dari Unsplash, logo/favicon milik pengembang.
 
 ## 14. Link
-1. http://localhost/pemweb_project
-2. https://lacuba-trk.site.je
-3. https://github.com/BintangSetyaa96/pemweb_project
+1. Localhost   : http://localhost/pemweb_project
+2. Web         : https://lacuba-trk.site.je
+3. Github      : https://github.com/BintangSetyaa96/pemweb_project
